@@ -141,13 +141,15 @@
   }
 
   .home-hero-title {
-    font-size: var(--font-size-2xl);
+    font-size: 500px;
   }
 
   .home-features {
     grid-template-columns: 1fr;
     gap: var(--space-3);
     max-width: 500px;
+    height: 450px;
+    max-height: 450px;
   }
 
   /* Hide reference tables on mobile */
