@@ -1,8 +1,9 @@
-import { Outlet } from 'react-router-dom';
-import Navbar from '../Navbar/Navbar';
-import './Layout.css';
+import { Outlet } from "react-router-dom";
+import Navbar from "../Navbar/Navbar";
+import { appConfig } from "../../config";
+import "./Layout.css";
 
-const FLOATING_SYMBOLS = ['∑', 'π', '√', '∫', 'Δ', '∞', '²', '³', '×', '÷'];
+const FLOATING_SYMBOLS = ["∑", "π", "√", "∫", "Δ", "∞", "²", "³", "×", "÷"];
 
 export default function Layout() {
   return (
@@ -15,7 +16,9 @@ export default function Layout() {
           </span>
         ))}
         {/* Author credit floating in background */}
-        <span className="floating-symbol floating-author">Abhay Patidar</span>
+        <span className="floating-symbol floating-author">
+          {appConfig.floatingName}
+        </span>
       </div>
 
       {/* Navigation */}

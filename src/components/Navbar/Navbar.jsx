@@ -1,22 +1,35 @@
-import { NavLink } from 'react-router-dom';
-import './Navbar.css';
+import { NavLink } from "react-router-dom";
+import { appConfig } from "../../config";
+import "./Navbar.css";
 
 const NAV_ITEMS = [
-  { path: '/', label: 'Home' },
-  { path: '/squares', label: 'Squares' },
-  { path: '/cubes', label: 'Cubes' },
-  { path: '/factorials', label: 'Factorials' },
-  { path: '/tables', label: 'Tables' },
-  { path: '/hybrid', label: 'Hybrid' },
+  { path: "/", label: "Home" },
+  { path: "/squares", label: "Squares" },
+  { path: "/cubes", label: "Cubes" },
+  { path: "/factorials", label: "Factorials" },
+  { path: "/tables", label: "Tables" },
+  { path: "/hybrid", label: "Hybrid" },
 ];
 
 export default function Navbar() {
   return (
-    <nav className="navbar glass-navbar" role="navigation" aria-label="Main navigation">
+    <nav
+      className="navbar glass-navbar"
+      role="navigation"
+      aria-label="Main navigation"
+    >
       <div className="navbar-inner">
-        <NavLink to="/" className="navbar-logo" aria-label="Math Master Home">
-          <span className="navbar-logo-icon" aria-hidden="true">🧮</span>
-          <span className="navbar-logo-text text-gradient">Math Master</span>
+        <NavLink
+          to="/"
+          className="navbar-logo"
+          aria-label={`${appConfig.appName} Home`}
+        >
+          <span className="navbar-logo-icon" aria-hidden="true">
+            🧮
+          </span>
+          <span className="navbar-logo-text text-gradient">
+            {appConfig.appName}
+          </span>
         </NavLink>
 
         <div className="navbar-links">
@@ -24,9 +37,9 @@ export default function Navbar() {
             <NavLink
               key={path}
               to={path}
-              end={path === '/'}
+              end={path === "/"}
               className={({ isActive }) =>
-                `navbar-link${isActive ? ' active' : ''}`
+                `navbar-link${isActive ? " active" : ""}`
               }
             >
               {label}
