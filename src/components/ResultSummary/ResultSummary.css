@@ -1,0 +1,110 @@
+.result-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.result-stat-card {
+  padding: var(--space-5);
+  text-align: center;
+  animation: scaleIn 0.4s ease forwards;
+}
+
+.result-stat-card:nth-child(1) { animation-delay: 0ms; }
+.result-stat-card:nth-child(2) { animation-delay: 80ms; }
+.result-stat-card:nth-child(3) { animation-delay: 160ms; }
+.result-stat-card:nth-child(4) { animation-delay: 240ms; }
+.result-stat-card:nth-child(5) { animation-delay: 320ms; }
+.result-stat-card:nth-child(6) { animation-delay: 400ms; }
+.result-stat-card:nth-child(7) { animation-delay: 480ms; }
+.result-stat-card:nth-child(8) { animation-delay: 560ms; }
+
+.result-stat-icon {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-2);
+  line-height: 1;
+}
+
+.result-stat-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-stat-value.positive {
+  color: var(--success);
+}
+
+.result-stat-value.negative {
+  color: var(--error);
+}
+
+.result-stat-value.neutral {
+  color: var(--text-primary);
+}
+
+.result-stat-value.info {
+  color: var(--sky-blue);
+}
+
+.result-stat-value.warn {
+  color: var(--warning);
+}
+
+.result-stat-value.timeout-color {
+  color: var(--timeout);
+}
+
+.result-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: var(--font-weight-medium);
+}
+
+/* --- Score Highlight (first card larger) --- */
+.result-stat-card.score-card {
+  grid-column: span 2;
+  padding: var(--space-8) var(--space-6);
+}
+
+.result-stat-card.score-card .result-stat-value {
+  font-size: var(--font-size-4xl);
+}
+
+.result-stat-card.score-card .result-stat-icon {
+  font-size: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .result-summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .result-stat-card.score-card {
+    grid-column: span 2;
+  }
+
+  .result-stat-value {
+    font-size: var(--font-size-xl);
+  }
+
+  .result-stat-card.score-card .result-stat-value {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .result-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .result-stat-card {
+    padding: var(--space-4);
+  }
+}

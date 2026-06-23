@@ -1,0 +1,5 @@
+/* App.css — only minimal overrides needed; all design tokens are in styles/global.css */
+
+#root {
+  min-height: 100vh;
+}

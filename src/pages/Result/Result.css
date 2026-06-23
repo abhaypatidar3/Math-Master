@@ -1,0 +1,121 @@
+.result-page {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-16);
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+  animation: fadeIn 0.5s ease;
+}
+
+.result-header-icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-3);
+  display: block;
+  line-height: 1;
+}
+
+.result-header-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.result-header-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.result-action-btn {
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.result-review-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.result-no-data {
+  text-align: center;
+  padding: var(--space-16);
+  color: var(--text-muted);
+}
+
+/* --- Floating Home Button (mobile only) --- */
+.result-float-home {
+  display: none; /* hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  .result-float-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: var(--z-navbar);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(205, 180, 219, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(205, 180, 219, 0.3);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    animation: scaleIn 0.3s ease forwards;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .result-float-home:hover {
+    background: rgba(205, 180, 219, 0.28);
+    border-color: rgba(205, 180, 219, 0.5);
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(205, 180, 219, 0.2);
+  }
+
+  .result-float-home:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (max-width: 480px) {
+  .result-page {
+    padding-top: var(--space-4);
+  }
+
+  .result-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .result-action-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .result-header-icon {
+    font-size: 3rem;
+  }
+
+  .result-header-title {
+    font-size: var(--font-size-2xl);
+  }
+}
