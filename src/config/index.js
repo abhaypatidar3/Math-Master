@@ -1,7 +1,7 @@
 export const appConfig = {
   appName: "Math Master",
   floatingName: "Abhay Patidar",
-  timerSeconds: 10,
+  timerSeconds: 5,
   defaultRanges: {
     squares: { start: 11, end: 30 },
     cubes: { start: 2, end: 20 },
