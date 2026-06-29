@@ -10,12 +10,14 @@ import { buildSquarePool } from '../utils/questionGenerators/squareGenerator';
 import { buildCubePool } from '../utils/questionGenerators/cubeGenerator';
 import { buildFactorialPool } from '../utils/questionGenerators/factorialGenerator';
 import { buildTablePool } from '../utils/questionGenerators/tableGenerator';
+import { buildAlphabetPool } from '../utils/questionGenerators/alphabetGenerator';
 
 const poolBuilders = {
   squares: buildSquarePool,
   cubes: buildCubePool,
   factorials: buildFactorialPool,
   tables: buildTablePool,
+  alphabet: buildAlphabetPool,
 };
 
 export function useQuestionGenerator(testConfig) {
@@ -48,8 +50,13 @@ export function useQuestionGenerator(testConfig) {
       for (const fc of testConfig.selectedFeatures) {
         const builder = poolBuilders[fc.feature];
         if (builder) {
+          /* Alphabet has no numeric range — call builder with no args */
+          const pool = fc.feature === 'alphabet'
+            ? builder()
+            : builder(fc.rangeStart, fc.rangeEnd);
+
           pools[fc.feature] = {
-            pool: builder(fc.rangeStart, fc.rangeEnd),
+            pool,
             index: 0,
             rangeStart: fc.rangeStart,
             rangeEnd: fc.rangeEnd,
@@ -65,7 +72,11 @@ export function useQuestionGenerator(testConfig) {
       /* Single feature mode */
       const builder = poolBuilders[testConfig.feature];
       if (builder) {
-        poolRef.current = builder(testConfig.rangeStart, testConfig.rangeEnd);
+        /* Alphabet has no numeric range */
+        const pool = testConfig.feature === 'alphabet'
+          ? builder()
+          : builder(testConfig.rangeStart, testConfig.rangeEnd);
+        poolRef.current = pool;
         poolIndexRef.current = 0;
       }
     }
@@ -92,7 +103,10 @@ export function useQuestionGenerator(testConfig) {
     /* If pool doesn't exist or is exhausted, rebuild */
     if (!poolRef.current || poolIndexRef.current >= poolRef.current.length) {
       const builder = poolBuilders[testConfig.feature];
-      poolRef.current = builder(testConfig.rangeStart, testConfig.rangeEnd);
+      /* Alphabet has no numeric range */
+      poolRef.current = testConfig.feature === 'alphabet'
+        ? builder()
+        : builder(testConfig.rangeStart, testConfig.rangeEnd);
       poolIndexRef.current = 0;
     }
 
@@ -116,7 +130,10 @@ export function useQuestionGenerator(testConfig) {
     /* If this category's pool is exhausted, rebuild it */
     if (poolData.index >= poolData.pool.length) {
       const builder = poolBuilders[featureKey];
-      poolData.pool = builder(poolData.rangeStart, poolData.rangeEnd);
+      /* Alphabet has no numeric range */
+      poolData.pool = featureKey === 'alphabet'
+        ? builder()
+        : builder(poolData.rangeStart, poolData.rangeEnd);
       poolData.index = 0;
     }
 

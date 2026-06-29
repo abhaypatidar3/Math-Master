@@ -1,0 +1,82 @@
+/* ── AlphabetPositioning page styles ──────────────────────────────────── */
+
+/* Large stylised icon override */
+.alphabet-icon {
+  font-size: 2.6rem;
+  letter-spacing: -0.04em;
+}
+
+/* ── Info block (replaces range inputs) ─────────────────────────────── */
+.alphabet-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: fadeIn 0.4s ease;
+}
+
+.alphabet-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-1) 0;
+}
+
+.alphabet-info-row + .alphabet-info-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: var(--space-2);
+}
+
+.alphabet-info-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.alphabet-info-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* ── Example questions strip ─────────────────────────────────────────── */
+.alphabet-examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  animation: fadeIn 0.5s ease 0.1s both;
+}
+
+.alphabet-example {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: rgba(205, 180, 219, 0.05);
+  border-left: 2px solid rgba(205, 180, 219, 0.35);
+}
+
+.alphabet-example-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pink-orchid-light, #cdb4db);
+  white-space: nowrap;
+  min-width: 52px;
+}
+
+.alphabet-example-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-style: italic;
+}

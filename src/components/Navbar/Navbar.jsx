@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { path: "/factorials", label: "Factorials" },
   { path: "/tables", label: "Tables" },
   { path: "/hybrid", label: "Hybrid" },
+  { path: "/alphabet", label: "Alphabet" },
 ];
 
 export default function Navbar() {

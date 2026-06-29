@@ -33,7 +33,7 @@
   margin-bottom: var(--space-8);
   margin-left: auto;
   margin-right: auto;
-  max-width: 80%;
+  max-width: 90%;
   max-height: 300px;
 }
 
@@ -87,7 +87,7 @@
   column-fill: auto;
   column-gap: 0;
   /* Each row is ~28px. 10 rows = 280px. Add a tiny buffer. */
-  max-height: 290px;
+  max-height: 350px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
@@ -97,7 +97,7 @@
 .home-table-list.multi-col {
   columns: 2;
   column-rule: 1px solid rgba(255, 255, 255, 0.08);
-  max-height: 290px;
+  max-height: 350px;
 }
 
 .home-table-row {

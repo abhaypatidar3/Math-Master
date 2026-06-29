@@ -11,6 +11,7 @@ const FEATURE_OPTIONS = [
     key: "squares",
     label: "Squares",
     icon: "²",
+    hasRange: true,
     defaultStart: appConfig.defaultRanges.squares.start,
     defaultEnd: appConfig.defaultRanges.squares.end,
   },
@@ -18,6 +19,7 @@ const FEATURE_OPTIONS = [
     key: "cubes",
     label: "Cubes",
     icon: "³",
+    hasRange: true,
     defaultStart: appConfig.defaultRanges.cubes.start,
     defaultEnd: appConfig.defaultRanges.cubes.end,
   },
@@ -25,6 +27,7 @@ const FEATURE_OPTIONS = [
     key: "factorials",
     label: "Factorials",
     icon: "!",
+    hasRange: true,
     defaultStart: appConfig.defaultRanges.factorials.start,
     defaultEnd: appConfig.defaultRanges.factorials.end,
   },
@@ -32,8 +35,15 @@ const FEATURE_OPTIONS = [
     key: "tables",
     label: "Tables",
     icon: "×",
+    hasRange: true,
     defaultStart: appConfig.defaultRanges.tables.start,
     defaultEnd: appConfig.defaultRanges.tables.end,
+  },
+  {
+    key: "alphabet",
+    label: "Alphabet Positioning",
+    icon: "Aᴮ",
+    hasRange: false,
   },
 ];
 
@@ -85,9 +95,11 @@ export default function Hybrid() {
       newErrors.selection = "Select at least 2 features";
     }
 
-    /* Validate each selected feature's range */
+    /* Validate each selected feature's range (only ranged features) */
     for (const key of Object.keys(selected)) {
       if (!selected[key]) continue;
+      const featureMeta = FEATURE_OPTIONS.find((f) => f.key === key);
+      if (!featureMeta?.hasRange) continue; /* alphabet has no range */
       const range = ranges[key];
       if (range.start < 1) {
         newErrors[`${key}_start`] = "Must be at least 1";
@@ -106,11 +118,18 @@ export default function Hybrid() {
 
     const selectedFeatures = Object.keys(selected)
       .filter((key) => selected[key])
-      .map((key) => ({
-        feature: key,
-        rangeStart: ranges[key].start,
-        rangeEnd: ranges[key].end,
-      }));
+      .map((key) => {
+        const featureMeta = FEATURE_OPTIONS.find((f) => f.key === key);
+        if (featureMeta?.hasRange) {
+          return {
+            feature: key,
+            rangeStart: ranges[key].start,
+            rangeEnd: ranges[key].end,
+          };
+        }
+        /* Alphabet — no range args */
+        return { feature: key };
+      });
 
     startTest({
       feature: "hybrid",
@@ -169,10 +188,10 @@ export default function Hybrid() {
             </div>
           </div>
 
-          {/* Range configs for selected features */}
+          {/* Range configs — only for ranged features that are selected */}
           {selectedCount > 0 && (
             <div className="hybrid-range-config">
-              {FEATURE_OPTIONS.filter((f) => selected[f.key]).map((feature) => (
+              {FEATURE_OPTIONS.filter((f) => selected[f.key] && f.hasRange).map((feature) => (
                 <div key={feature.key} className="hybrid-range-group">
                   <div className="hybrid-range-title">
                     {feature.label} Range

@@ -40,6 +40,13 @@ const FEATURES = [
     to: "/hybrid",
     accentColor: "linear-gradient(90deg, #A2D2FF, #CDB4DB)",
   },
+  {
+    title: "Alphabet Positioning",
+    icon: "Aᴮ",
+    description: "Learn A–Z letter positions (1–26)",
+    to: "/alphabet",
+    accentColor: "linear-gradient(90deg, #CDB4DB, #BDE0FE)",
+  },
 ];
 
 export default function Home() {
@@ -62,6 +69,7 @@ export default function Home() {
 
   const factorialsData = useMemo(() => {
     const data = [];
+    data.push({ expression: `0!`, result: 1 });
     let fact = 1;
     for (let i = 1; i <= 10; i++) {
       fact *= i;
@@ -101,7 +109,7 @@ export default function Home() {
           <GlassCard className="home-table-card" hoverable tint="pink">
             <h3 className="home-table-card-title">Squares (11² – 30²)</h3>
             <div
-              className={`home-table-list${squaresData.length > 10 ? " multi-col" : ""}`}
+              className={`home-table-list${squaresData.length > 11 ? " multi-col" : ""}`}
             >
               {squaresData.map(({ expression, result }) => (
                 <div key={expression} className="home-table-row">
@@ -117,7 +125,7 @@ export default function Home() {
           <GlassCard className="home-table-card" hoverable tint="blue">
             <h3 className="home-table-card-title">Cubes (1³ – 20³)</h3>
             <div
-              className={`home-table-list${cubesData.length > 10 ? " multi-col" : ""}`}
+              className={`home-table-list${cubesData.length > 11 ? " multi-col" : ""}`}
             >
               {cubesData.map(({ expression, result }) => (
                 <div key={expression} className="home-table-row">
@@ -133,7 +141,7 @@ export default function Home() {
           <GlassCard className="home-table-card" hoverable tint="blush">
             <h3 className="home-table-card-title">Factorials (1! – 10!)</h3>
             <div
-              className={`home-table-list${factorialsData.length > 10 ? " multi-col" : ""}`}
+              className={`home-table-list${factorialsData.length > 11 ? " multi-col" : ""}`}
             >
               {factorialsData.map(({ expression, result }) => (
                 <div key={expression} className="home-table-row">
