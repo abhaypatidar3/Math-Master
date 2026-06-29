@@ -10,7 +10,7 @@ export default function AlphabetPositioning() {
   const navigate = useNavigate();
   const { startTest } = useTest();
 
-  const timer = appConfig.timerSeconds;
+  const timer = appConfig.alphabetTimer;
 
   const handleStart = useCallback(() => {
     startTest({
